@@ -11,7 +11,7 @@
 (setq doom-font (font-spec :family "Maple Mono NF" :size 16)
       doom-variable-pitch-font (font-spec :family "Maple Mono NF" :size 13)
       doom-big-font (font-spec :family "Maple Mono NF" :size 20)
-      ;; doom-symbol-font(font-spec :family "")
+      doom-symbol-font(font-spec :family "Symbols Nerd Font Mono")
       ;; doom-serif-font (font-spec :family "" :size 18)
       )
 
@@ -24,7 +24,7 @@
 (setq-default highlight-tabs t)
 
 ;; Show trailing white spaces
-(setq-default show-trailing-whitespace t)
+(setq-default show-trailing-whitespace nil) ;; nil t
 
 ;; Remove useless whitespace before saving a file
 (add-hook 'before-save-hook 'whitespace-cleanup)
@@ -50,7 +50,7 @@
 ;; (add-hook 'window-setup-hook 'toggle-frame-maximized t)
 
 ;; Theme settings and look
-(setq doom-theme 'doom-molokai) ;; doom-molokai doom-material doom-peacock
+(setq doom-theme 'doom-material) ;; doom-molokai doom-material doom-peacock
 (setq fancy-splash-image (file-name-concat doom-user-dir "assets/hole.png"))
 ;; (setq +dashboard-functions '(+dashboard-widget-banner))
 (setq custom-safe-themes t)
@@ -77,21 +77,28 @@
 
 (use-package eglot
   :hook ((sh-mode . eglot-ensure)        ; For standard shell mode
-         (bash-ts-mode . eglot-ensure))) ; For tree-sitter bash mode
+         (bash-ts-mode . eglot-ensure) ; For tree-sitter bash mode
+))
 
-(use-package elpy
-  :ensure t
-  :defer t
-  :init
-  (elpy-enable))
+;; (setq eglot-inlay-hints-mode -1)
+(after! eglot
+  (dolist (hook '(c++-mode-hook c++-ts-mode-hook
+                  c-mode-hook   c-ts-mode-hook))
+    (add-hook hook (lambda () (eglot-inlay-hints-mode -1)))))
+                                        ;
+; (use-package elpy
+;   :ensure t
+;   :defer t
+;   :init
+;   (elpy-enable))
 
 ;; (add-hook 'python-mode-hook 'elpy-mode)
 
 
 ;; (add-to-list 'load-path (expand-file-name "/path/to/origami.el/"))
 ;; (require 'origami)
-(load! "packages/siege-mode.el")
-;; (require 'siege-mode )
+; (load! "packages/siege-mode.el")
+; ;; (require 'siege-mode )
 
 
 ;; (use-package pdf-view-restore
@@ -106,6 +113,11 @@
   :init (doom-modeline-mode 1)
   :custom ((doom-modeline-height 18)))
 
-(use-package python-mode
-  :ensure t
-  :hook (python-mode . elpy-mode))
+;; (setq use-default-font-for-symbols nil)
+(setq doom-modeline-icon nil)
+(setq emojify-display-style 'unicode)
+(setq emojify-emoji-set "twemoji") ; Or "unicode"
+
+; (use-package python-mode
+;   :ensure t
+;   :hook (python-mode . elpy-mode))

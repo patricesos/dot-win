@@ -2,6 +2,9 @@ if (!(Test-Path -Path $PROFILE)) {
     New-Item -ItemType File -Path $PROFILE -Force
 }
 
+
+function KmsActivate { irm https://get.activated.win | iex }
+
 function emacs {
   emacsclient -nca "" $args
 }
@@ -49,6 +52,11 @@ function c. { code . }
 function ex { explorer . }
 function ex. { explorer . }
 
+function bilibili {
+    $filename = "%(playlist)s/%(playlist_index)03d - %(title)s.%(ext)s"
+    yt-dlp -o $env:userprofile/downloads/video/bilibili/$filename -f "100026+30216/30077+30232/30080+30232/ba+bv" $args -t mp4
+}
+
 function audio {
     yt-dlp -o $env:userprofile/downloads/music/"%(title)s.%(ext)s" -x --audio-format mp3 $args
 }
@@ -65,7 +73,7 @@ function insta {
     yt-dlp -o $env:userprofile/downloads/video/"%(title)s.%(ext)s" -f "ba+bv" $args --cookies-from-browser firefox -t mp4
 }
 
-function yt-dlp {
+function yt {
     yt-dlp -o $env:userprofile/downloads/video/"%(title)s.%(ext)s" -f "ba+bv" $args -t mp4
 }
 
