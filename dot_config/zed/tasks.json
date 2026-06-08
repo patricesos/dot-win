@@ -1,0 +1,77 @@
+[
+  {
+    "label": "C4D: Execute Script",
+    "command": "c4dbridge",
+    "args": ["execute", "$ZED_FILE"],
+    "tags": ["c4d"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C4D: Debug Script",
+    "command": "c4dbridge",
+    "args": ["debug", "$ZED_FILE"],
+    "tags": ["c4d"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C4D: Load Script in Script Manager",
+    "command": "c4dbridge",
+    "args": ["load", "$ZED_FILE"],
+    "tags": ["c4d"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C4D: Re-run Last Script",
+    "command": "c4dbridge",
+    "args": ["reexecute"],
+    "tags": ["c4d"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C4D: Open Script from C4D",
+    "command": "c4dbridge",
+    "args": ["open-from-c4d", "$ZED_FILE"],
+    "tags": ["c4d"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C4D: Start Bridge",
+    "command": "c4dbridge",
+    "args": [],
+    "tags": ["c4d"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "Compile, Run, and Extra Commands",
+    "command": "g++ $ZED_FILE -o $ZED_STEM && ./$ZED_STEM && echo && echo 'Program finished' && echo",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never",
+    "shell": "system",
+  },
+]

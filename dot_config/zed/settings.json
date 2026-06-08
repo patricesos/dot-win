@@ -1,0 +1,205 @@
+{
+  // ── Appearance ────────────────────────────────────────────────────────────
+  "colorize_brackets": true,
+  "soft_wrap": "editor_width",
+  // "show_wrap_guides": true,
+  // "wrap_guides": [80],
+
+  "theme": "macOS Classic Dark",
+  "buffer_font_family": "Maple Mono NF",
+  "buffer_font_size": 15,
+  "buffer_font_weight": 400.0,
+  "buffer_font_features": { "calt": true }, // ligatures
+  "buffer_line_height": "comfortable",
+  "ui_font_size": 18.0,
+  "ui_font_family": ".ZedSans",
+  "ui_font_weight": 400.0,
+  "icon_theme": {
+    "mode": "system",
+    "light": "Material Icon Theme",
+    "dark": "Zed (Default)",
+  },
+
+  // ── Editor behaviour ──────────────────────────────────────────────────────
+  "cursor_shape": "block",
+  "scrollbar": { "git_diff": true, "show": "auto" },
+  "minimap": { "show": "never" },
+  "scroll_beyond_last_line": "off",
+  "multi_cursor_modifier": "cmd_or_ctrl",
+
+  // ── Vim mode ──────────────────────────────────────────────────────────────
+  "vim_mode": true,
+  "vim": {
+    "use_system_clipboard": "always",
+    "use_smartcase_find": true,
+  },
+
+  // ── Panels ────────────────────────────────────────────────────────────────
+  "project_panel": {
+    "sticky_scroll": true,
+    "scrollbar": {
+      "horizontal_scroll": false,
+    },
+    "indent_size": 8.0,
+    "git_status": true,
+    "git_status_indicator": true,
+    "file_icons": true,
+    "dock": "left",
+  },
+  "outline_panel": { "dock": "left" },
+  "collaboration_panel": { "dock": "left" },
+  "git_panel": { "dock": "left" },
+  "agent": {
+    "thinking_display": "always_collapsed",
+    "dock": "right",
+    "default_model": {
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "enable_thinking": false,
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+
+  "git": {
+    "inline_blame": {
+      "enabled": false,
+    },
+  },
+
+  // ── Terminal ──────────────────────────────────────────────────────────────
+  "terminal": {
+    "toolbar": {
+      "breadcrumbs": false,
+    },
+    "font_family": "Maple Mono NF",
+    "font_size": 18,
+    "shell": { "with_arguments": { "program": "pwsh", "args": ["-NoLogo"] } },
+    "detect_venv": {
+      "on": {
+        "directories": [".venv", "venv"],
+        "activate_script": "default",
+      },
+    },
+  },
+
+  // ── Remote / WSL ──────────────────────────────────────────────────────────
+  "wsl_connections": [
+    {
+      "distro_name": "FedoraLinux-43",
+      "user": null,
+      "projects": [
+        {
+          "paths": ["/home/pt"],
+        },
+        {
+          "paths": ["/home/pt/code"],
+        },
+        {
+          "paths": ["/home/pt/code/brian-c-guide"],
+        },
+      ],
+    },
+  ],
+
+  // ── Language: Python ──────────────────────────────────────────────────────
+  "languages": {
+    "Python": {
+      "language_servers": ["ty", "ruff", "!basedpyright", "!pyright", "!pylsp"],
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": true,
+        "source.fixAll.ruff": true,
+      },
+      "formatter": {
+        "language_server": { "name": "ruff" },
+      },
+    },
+    "C++": {
+      "format_on_save": "on",
+      "tab_size": 8,
+    },
+    "C": {
+      "format_on_save": "on",
+      "tab_size": 2,
+    },
+  },
+
+  // ── LSP ───────────────────────────────────────────────────────────────────
+  "lsp": {
+    "ruff": {
+      "initialization_options": {
+        "settings": {
+          "lineLength": 88,
+          "lint": {
+            "select": ["C", "E", "F", "W"],
+            "ignore": ["F403", "F405", "E402"],
+          },
+        },
+      },
+    },
+    "ty": {
+      "settings": {
+        "configuration": {
+          // "settings": {
+          //   "showSyntaxErrors": false,
+          //   "inlayHints": {
+          //     "variableTypes": true,
+          //     "callArgumentNames": false,
+          //     "autoImport": true,
+          //   },
+          // },
+          "rules": {
+            "unresolved-reference": "warn",
+            "possibly-unresolved-reference": "warn",
+            "unresolved-attribute": "ignore",
+            "invalid-argument-type": "ignore",
+            "invalid-method-overide": "ignore",
+          },
+          "environment": {
+            "extra-paths": [
+              "C:\\Program Files\\Maxon Cinema 4D 2025\\resource\\modules\\python\\libs\\python311",
+            ],
+          },
+        },
+      },
+    },
+  },
+
+  // ── File associations ─────────────────────────────────────────────────────
+  "file_types": {
+    "Python": ["pyp"],
+  },
+
+  // ── AI  ──────────────────────────────────────────────────────────────────
+  "disable_ai": false,
+  "auto_update": false,
+  "cli_default_open_behavior": "existing_window",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "agent_servers": {
+    "opencode": {
+      "default_config_options": {
+        "model": "opencode/big-pickle",
+        "mode": "build",
+      },
+      "type": "registry",
+    },
+  },
+
+  // ── Edit predictions ─────
+  "edit_predictions": {
+    "provider": "zed", // ollama
+    "ollama": {
+      "api_url": "http://localhost:11434",
+      // "model": "starcoder2:3b",
+      // "model": "qwen2.5-coder:1.5b-base",
+      "model": "qwen2.5-coder:7b-base",
+
+      "prompt_format": "infer",
+      "max_output_tokens": 512,
+    },
+  },
+}

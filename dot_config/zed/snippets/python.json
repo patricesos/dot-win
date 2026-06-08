@@ -1,0 +1,43 @@
+{
+  "import module": {
+    "prefix": "im",
+    "body": "import ${1:module}",
+    "description": "Import a module"
+  },
+  "from module import": {
+    "prefix": "from",
+    "body": "from ${1:module} import ${2:item}",
+    "description": "Import specific item from a module"
+  },
+  "if main": {
+    "prefix": "ifm",
+    "body": "if __name__ == \"__main__\":\n    $0",
+    "description": "Python __main__ entrypoint"
+  },
+  "func definition": {
+    "prefix": "df",
+    "body": "def ${1:func}(${2:args}):\n    $0",
+    "description": "Function definition"
+  },
+
+  "func module": {
+    "prefix": "dfm",
+    "body": "def ${1:func}(sef, ${2:args}):\n    $0",
+    "description": "Function definition"
+  },
+  "class definition": {
+    "prefix": "class",
+    "body": "class ${1:ClassName}(${2:object}):\n    def __init__(self, ${3:args}):\n        $0",
+    "description": "Class definition"
+  },
+  "Print statement": {
+    "prefix": "pr",
+    "body": "print(${1:\"msg\"})",
+    "description": "Print statement"
+  },
+  "Try except": {
+    "prefix": "tr",
+    "body": "try:\n    ${1:pass}\nexcept ${2:Exception} as ${3:e}:\n    $0",
+    "description": "Try/except block"
+  }
+}

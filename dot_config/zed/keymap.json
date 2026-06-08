@@ -1,0 +1,47 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "shift shift": "file_finder::Toggle",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "j k": "vim::NormalBefore",
+    },
+  },
+
+  // c4dbridge
+  {
+    "context": "Editor && (extension == py || extension == pyp || extension == res || extension == str)",
+    "bindings": {
+      "alt-b": ["task::Spawn", { "task_name": "C4D: Execute Script" }],
+      "alt-shift-b": [
+        "task::Spawn",
+        { "task_name": "C4D: Re-run Last Script" },
+      ],
+      "shift-f5": ["task::Spawn", { "task_name": "C4D: Debug Script" }],
+      "ctrl-f6": [
+        "task::Spawn",
+        { "task_name": "C4D: Load Script in Script Manager" },
+      ],
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-v": ["task::Spawn", { "task_name": "C4D: Open Script from C4D" }],
+      "ctrl-alt-b": ["task::Spawn", { "task_name": "C4D: Start Bridge" }],
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "shift-e": [
+        "task::Spawn",
+        { "task_name": "Compile, Run, and Extra Commands" },
+      ],
+    },
+  },
+]
