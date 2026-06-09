@@ -50,7 +50,16 @@
   "collaboration_panel": { "dock": "left" },
   "git_panel": { "dock": "left" },
   "agent": {
-    "thinking_display": "always_collapsed",
+    "message_editor_min_lines": 4,
+    "use_modifier_to_send": true,
+    "tool_permissions": {
+      "tools": {
+        "terminal": {
+          "default": "confirm",
+        },
+      },
+    },
+    "thinking_display": "preview",
     "dock": "right",
     "default_model": {
       "provider": "ollama",
@@ -120,6 +129,14 @@
       "tab_size": 8,
     },
     "C": {
+      "format_on_save": "on",
+      "tab_size": 2,
+    },
+    "JSONC": {
+      "format_on_save": "on",
+      "tab_size": 2,
+    },
+    "CSS": {
       "format_on_save": "on",
       "tab_size": 2,
     },

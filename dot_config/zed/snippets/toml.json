@@ -1,0 +1,47 @@
+{
+  "Hugo page front matter": {
+    "prefix": "hugo-page",
+    "body": "---\ntitle: \"${1:Page title}\"$2\n---\n\n$0",
+    "description": "Basic Hugo page front matter (TOML)"
+  },
+  "Hugo brainyard article": {
+    "prefix": "hugo-brainyard",
+    "body": "---\ndraft: true\ntitle: \"${1:Article title}\"\ndate: ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}\ndescription: \"${2:Article summary}\"\nthumbnail: \"/images/brainyard/${3:slug}.jpg\"\ntags: [\"${4:tag}\"]\ncategories: [\"${5:category}\"]\n---\n\n$0",
+    "description": "New Brainyard article front matter"
+  },
+  "Hugo project leaf bundle": {
+    "prefix": "hugo-project",
+    "body": "---\ntitle: \"${1:Project name}\"\nweight: ${2:10}\nyear: ${3:2026}\ncardColor: \"${4:#fff}\"\ncover: \"${5:img-1.jpg}\"\ndescription: \"${6:Project description}\"\n---\n\n{{< gallery >}}\n{{< img src=\"${5:img-1.jpg}\" layout=\"full\" >}}\n{{< /gallery >}}$0",
+    "description": "New Hugo project leaf bundle"
+  },
+  "Hugo gallery wrapper": {
+    "prefix": "hugo-gallery",
+    "body": "{{< gallery >}}\n{{< img src=\"${1:img-1.jpg}\" layout=\"full\" >}}\n{{< /gallery >}}$0",
+    "description": "Gallery shortcode wrapper"
+  },
+  "Hugo img shortcode": {
+    "prefix": "hugo-img",
+    "body": "{{< img src=\"${1:img}.jpg\" layout=\"${2:half}\"${3: name=\"${4:Caption}\"} >}}",
+    "description": "Image shortcode inside gallery"
+  },
+  "Hugo vimeo shortcode": {
+    "prefix": "hugo-vimeo",
+    "body": "{{< vimeo ${1:ID} \"${2:full}\" >}}",
+    "description": "Vimeo embed shortcode inside gallery"
+  },
+  "Hugo img + vimeo": {
+    "prefix": "hugo-media",
+    "body": "{{< gallery >}}\n{{< vimeo ${1:ID} \"${2:full}\" >}}\n{{< img src=\"${3:img-1.jpg}\" layout=\"half\" >}}\n{{< /gallery >}}$0",
+    "description": "Gallery with vimeo + image"
+  },
+  "Hugo menu entry": {
+    "prefix": "hugo-menu",
+    "body": "[[main]]\n  name = \"${1:Label}\"\n  pageRef = \"/${2:slug}/\"\n  weight = ${3:10}\n",
+    "description": "Menu entry for menus.toml"
+  },
+  "Hugo config section": {
+    "prefix": "hugo-config",
+    "body": "[${1:section}]\n  ${2:key} = \"${3:value}\"\n",
+    "description": "Config section block for params.toml etc."
+  }
+}
