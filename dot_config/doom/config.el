@@ -9,11 +9,13 @@
 
 ;; Font settings
 (setq doom-font (font-spec :family "Maple Mono NF" :size 16)
-      doom-variable-pitch-font (font-spec :family "Maple Mono NF" :size 13)
-      doom-big-font (font-spec :family "Maple Mono NF" :size 20)
-      doom-symbol-font(font-spec :family "Symbols Nerd Font Mono")
+      ;; doom-variable-pitch-font (font-spec :family "Maple Mono NF" :size 13)
+      ;; doom-big-font (font-spec :family "Maple Mono NF" :size 20)
+      ;; doom-symbol-font(font-spec :family "Symbols Nerd Font")
       ;; doom-serif-font (font-spec :family "" :size 18)
       )
+
+(setq use-default-font-for-symbols 1)
 
 ;; Disable paren highlight
 (show-paren-mode t)
@@ -37,7 +39,7 @@
 
 ;; Line display
 (setq display-line-numbers-type 'visual)
-(setq-default display-line-numbers-width 3)
+(setq-default display-line-numbers-width 1)
 (setq-default display-line-numbers-widen t)
 (setq highlight-nonselected-windows nil)
 
@@ -53,9 +55,10 @@
 (setq doom-theme 'doom-material) ;; doom-molokai doom-material doom-peacock
 (setq fancy-splash-image (file-name-concat doom-user-dir "assets/hole.png"))
 ;; (setq +dashboard-functions '(+dashboard-widget-banner))
+
 (setq custom-safe-themes t)
-;; (add-to-list 'custom-theme-load-path "~/.config/doom/themes/")
-;; (load-theme 'zenburn)
+(add-to-list 'custom-theme-load-path "~/.config/doom/themes/")
+(load-theme 'twilight)
 
 ;; Org-mode
 (setq org-directory "~/org/")
@@ -85,21 +88,6 @@
   (dolist (hook '(c++-mode-hook c++-ts-mode-hook
                   c-mode-hook   c-ts-mode-hook))
     (add-hook hook (lambda () (eglot-inlay-hints-mode -1)))))
-                                        ;
-; (use-package elpy
-;   :ensure t
-;   :defer t
-;   :init
-;   (elpy-enable))
-
-;; (add-hook 'python-mode-hook 'elpy-mode)
-
-
-;; (add-to-list 'load-path (expand-file-name "/path/to/origami.el/"))
-;; (require 'origami)
-; (load! "packages/siege-mode.el")
-; ;; (require 'siege-mode )
-
 
 ;; (use-package pdf-view-restore
 ;;   :after pdf-tools
@@ -109,15 +97,13 @@
 ;;
 
 
-(use-package doom-modeline
-  :init (doom-modeline-mode 1)
-  :custom ((doom-modeline-height 18)))
+;; (use-package doom-modeline
+;;   :init (doom-modeline-mode 1)
+;;   :custom ((doom-modeline-height 18)))
 
 ;; (setq use-default-font-for-symbols nil)
-(setq doom-modeline-icon nil)
-(setq emojify-display-style 'unicode)
-(setq emojify-emoji-set "twemoji") ; Or "unicode"
+;; (setq doom-modeline-icon nil)
+;; (setq emojify-display-style 'unicode)
+;; (setq emojify-emoji-set "twemoji") ; Or "unicode"
 
-; (use-package python-mode
-;   :ensure t
-;   :hook (python-mode . elpy-mode))
+(load! "c4d")

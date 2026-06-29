@@ -13,7 +13,7 @@
      (org-list-description-max-indent . 5)
      (org-list-two-spaces-after-bullet-regexp)
      (org-edit-src-content-indentation . 0)))
- '(package-selected-packages '(nerd-icons xelb)))
+ '(package-selected-packages '(emojify nerd-icons xelb)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
