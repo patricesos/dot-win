@@ -38,7 +38,7 @@ function lg { lazygit . }
 function pw { pwsh -nol }
 function ip { ipconfig }
 function moho {
-    C:\Program` Files\Moho` 14\Moho.exe
+    C:\Program` Files\Moho` 14\Moho.exe @arg
 }
 
 function setup-lazyvim { git clone https://github.com/LazyVim/starter $env:LOCALAPPDATA\nvim && Remove-Item $env:LOCALAPPDATA\nvim\.git -Recurse -Force }
