@@ -70,11 +70,8 @@ alias pixar-license="sudo /opt/pixar/RenderManProServer-26.3/bin/LicenseApp"
 
 # Create AppImage shortcut
 shortcut() {
-	sudo cp $1 /usr/share/applications/
+  sudo cp $1 /usr/share/applications/
 }
-
-eval "$(zoxide init bash)"
-eval "$(starship init bash)"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -90,3 +87,5 @@ alias gaffer=~/gaffer-linux
 # OLLAMA
 export OLLAMA_MODELS=~/.ollama/models
 
+eval "$(starship init bash)"
+eval "$(zoxide init bash)"

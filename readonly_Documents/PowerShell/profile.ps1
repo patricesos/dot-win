@@ -5,6 +5,12 @@ if (!(Test-Path -Path $PROFILE)) {
 
 function KmsActivate { irm https://get.activated.win | iex }
 
+function phone {
+  adb tcpip 5555
+  adb connect 198.162.1.94
+  scrcpy --video-codec=h265 --max-size=1920 --max-fps=60 --keyboard=uhid $args
+}
+
 function emacs {
   emacsclient -nca "" $args
 }
