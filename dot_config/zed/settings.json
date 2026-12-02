@@ -1,28 +1,43 @@
 {
+  // ── Theme override : status bar façon Neovim ──────────────────────────────
+  "context_servers": {},
+  "unnecessary_code_fade": 0.3,
+  "text_rendering_mode": "platform_default",
+  "agent_buffer_font_size": 18.0,
+  "proxy": "",
+  "agent_ui_font_size": 28.0,
+
   // ── Appearance ────────────────────────────────────────────────────────────
+  "show_edit_predictions": false,
+  "diff_view_style": "split",
+  "base_keymap": "Zed",
   "colorize_brackets": true,
   "soft_wrap": "editor_width",
   // "show_wrap_guides": true,
   // "wrap_guides": [80],
 
-  "theme": "macOS Classic Dark",
-  "buffer_font_family": "Maple Mono NF",
-  "buffer_font_size": 15,
-  "buffer_font_weight": 400.0,
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark",
+  },
+  "buffer_font_family": "Iosevka Nerd Font",
+  "buffer_font_size": 16.0,
+  "buffer_font_weight": 500.0,
   "buffer_font_features": { "calt": true }, // ligatures
   "buffer_line_height": "comfortable",
   "ui_font_size": 18.0,
-  "ui_font_family": ".ZedSans",
+  "ui_font_family": "Open Sans",
   "ui_font_weight": 400.0,
   "icon_theme": {
-    "mode": "system",
+    "mode": "light",
     "light": "Material Icon Theme",
-    "dark": "Zed (Default)",
+    "dark": "Material Icon Theme",
   },
 
   // ── Editor behaviour ──────────────────────────────────────────────────────
   "cursor_shape": "block",
-  "scrollbar": { "git_diff": true, "show": "auto" },
+  "scrollbar": { "cursors": true, "git_diff": true, "show": "auto" },
   "minimap": { "show": "never" },
   "scroll_beyond_last_line": "off",
   "multi_cursor_modifier": "cmd_or_ctrl",
@@ -36,20 +51,46 @@
 
   // ── Panels ────────────────────────────────────────────────────────────────
   "project_panel": {
+    "folder_indicator": "icon",
+    "auto_open": {
+      "on_drop": true,
+      "on_paste": true,
+      "on_create": true,
+    },
+    "hide_hidden": false,
+    "hide_root": false,
+    "drag_and_drop": true,
+    "diagnostic_badges": false,
+    "bold_folder_labels": false,
+    "auto_fold_dirs": true,
+    "starts_open": true,
+    "auto_reveal_entries": true,
+    "entry_spacing": "standard",
+    "hide_gitignore": false,
     "sticky_scroll": true,
     "scrollbar": {
       "horizontal_scroll": false,
     },
-    "indent_size": 8.0,
+    "indent_size": 18.0,
     "git_status": true,
     "git_status_indicator": true,
     "file_icons": true,
     "dock": "left",
   },
-  "outline_panel": { "dock": "left" },
+  "outline_panel": {
+    "folder_indicator": "icon",
+    "file_icons": true,
+    "button": true,
+    "dock": "left",
+  },
   "collaboration_panel": { "dock": "left" },
-  "git_panel": { "dock": "left" },
+  "git_panel": { "button": true, "dock": "left" },
   "agent": {
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "show_turn_stats": true,
+    "expand_edit_card": true,
     "message_editor_min_lines": 4,
     "use_modifier_to_send": true,
     "tool_permissions": {
@@ -78,12 +119,24 @@
 
   // ── Terminal ──────────────────────────────────────────────────────────────
   "terminal": {
+    "working_directory": "first_project_directory",
+    "flexible": true,
+    "minimum_contrast": 45.0,
+    "blinking": "on",
     "toolbar": {
       "breadcrumbs": false,
     },
-    "font_family": "Maple Mono NF",
+    "font_family": "Iosevka Nerd Font",
     "font_size": 18,
-    "shell": { "with_arguments": { "program": "pwsh", "args": ["-NoLogo"] } },
+    "font_features": { "calt": false },
+    "line_height": "comfortable",
+    "shell": {
+      "with_arguments": {
+        "program": "pwsh -nol",
+        "args": [],
+        "title_override": "pwsh",
+      },
+    },
     "detect_venv": {
       "on": {
         "directories": [".venv", "venv"],
@@ -118,7 +171,7 @@
       "format_on_save": "on",
       "code_actions_on_format": {
         "source.organizeImports.ruff": true,
-        "source.fixAll.ruff": true,
+        "source.fixAll.ruff": false,
       },
       "formatter": {
         "language_server": { "name": "ruff" },
@@ -172,6 +225,7 @@
             "unresolved-attribute": "ignore",
             "invalid-argument-type": "ignore",
             "invalid-method-overide": "ignore",
+            "not-subscriptable": "ignore",
           },
           "environment": {
             "extra-paths": [
@@ -186,6 +240,8 @@
   // ── File associations ─────────────────────────────────────────────────────
   "file_types": {
     "Python": ["pyp"],
+    "HTML": ["svelte"],
+    "JSONC": ["*.json"],
   },
 
   // ── AI  ──────────────────────────────────────────────────────────────────
@@ -197,8 +253,22 @@
     "metrics": false,
   },
   "agent_servers": {
+    "claude-acp": {
+      "type": "registry",
+    },
     "opencode": {
+      "favorite_config_option_values": {
+        "model": [
+          "opencode/big-pickle",
+          "opencode/north-mini-code-free",
+          "opencode/deepseek-v4-flash-free",
+          "opencode/mimo-v2.5-free",
+          "opencode/nemotron-3-ultra-free",
+        ],
+        "effort": ["high"],
+      },
       "default_config_options": {
+        "effort": "high",
         "model": "opencode/big-pickle",
         "mode": "build",
       },
@@ -208,6 +278,13 @@
 
   // ── Edit predictions ─────
   "edit_predictions": {
+    "codestral": {
+      "model": "codestral-latest",
+    },
+    "open_ai_compatible_api": {
+      "model": "",
+      "api_url": "",
+    },
     "provider": "zed", // ollama
     "ollama": {
       "api_url": "http://localhost:11434",

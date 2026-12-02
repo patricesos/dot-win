@@ -14,7 +14,19 @@
 
   // c4dbridge
   {
-    "context": "Editor && (extension == py || extension == pyp || extension == res || extension == str)",
+    "context": "Editor && (vim_mode == visual || vim_mode == normal || extension == py)",
+    "bindings": {
+      "space m c": ["task::Spawn", { "task_name": "C4D: Execute Script" }],
+      "space m R": ["task::Spawn", { "task_name": "C4D: Run REPL" }],
+      "space m d": ["task::Spawn", { "task_name": "C4D: Debug Script" }],
+      "space m o": [
+        "task::Spawn",
+        { "task_name": "C4D: Open Script from C4D" },
+      ],
+    },
+  },
+  {
+    "context": "Editor && (extension == py || extension == pyp)",
     "bindings": {
       "alt-b": ["task::Spawn", { "task_name": "C4D: Execute Script" }],
       "alt-shift-b": [
@@ -26,22 +38,32 @@
         "task::Spawn",
         { "task_name": "C4D: Load Script in Script Manager" },
       ],
-    },
-  },
-  {
-    "context": "Editor",
-    "bindings": {
       "alt-v": ["task::Spawn", { "task_name": "C4D: Open Script from C4D" }],
       "ctrl-alt-b": ["task::Spawn", { "task_name": "C4D: Start Bridge" }],
+      "ctrl-alt-shift-b": ["task::Spawn", { "task_name": "C4D: Stop Bridge" }],
     },
   },
   {
-    "context": "Workspace",
+    "context": "Editor && extension == md",
     "bindings": {
-      "shift-e": [
+      "alt-p": ["task::Spawn", { "task_name": "Markdown: Preview in Browser" }],
+      "ctrl-shift-p": [
         "task::Spawn",
-        { "task_name": "Compile, Run, and Extra Commands" },
+        { "task_name": "Markdown: Live Preview" },
       ],
+    },
+  },
+  {
+    "context": "Editor && extension == puml",
+    "bindings": {
+      "alt-p": ["task::Spawn", { "task_name": "PlantUML: Generate PDF" }],
+    },
+  },
+  {
+    "context": "Editor && (extension == c || extension == cpp || extension == cc || extension == cxx)",
+    "bindings": {
+      "ctrl-b": ["task::Spawn", { "task_name": "C/C++: Build && Run" }],
+      "ctrl-alt-b": ["task::Spawn", { "task_name": "C/C++: Debug" }],
     },
   },
 ]

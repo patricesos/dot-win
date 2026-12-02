@@ -1,59 +1,93 @@
 [
+  //===============================
+  //========== c4dbridge ==========
+  //===============================
+
+  //---------- C4D: Execute Script
   {
     "label": "C4D: Execute Script",
     "command": "c4dbridge",
     "args": ["execute", "$ZED_FILE"],
     "tags": ["c4d"],
-    "reveal": "always",
+    "reveal": "never",
+    "hide": "on_success",
     "allow_concurrent_runs": false,
     "shell": {
       "program": "cmd.exe",
     },
   },
+
+  //---------- C4D: Debug Script
   {
     "label": "C4D: Debug Script",
     "command": "c4dbridge",
     "args": ["debug", "$ZED_FILE"],
     "tags": ["c4d"],
-    "reveal": "always",
+    "reveal": "never",
+    "hide": "on_success",
     "allow_concurrent_runs": false,
     "shell": {
       "program": "cmd.exe",
     },
   },
+
+  //---------- C4D: Load Script in Script Manager
   {
     "label": "C4D: Load Script in Script Manager",
     "command": "c4dbridge",
     "args": ["load", "$ZED_FILE"],
     "tags": ["c4d"],
-    "reveal": "always",
+    "reveal": "never",
+    "hide": "on_success",
     "allow_concurrent_runs": false,
     "shell": {
       "program": "cmd.exe",
     },
   },
+
+  //---------- C4D: Re-run Last Script
   {
     "label": "C4D: Re-run Last Script",
     "command": "c4dbridge",
     "args": ["reexecute"],
     "tags": ["c4d"],
-    "reveal": "always",
+    "reveal": "never",
+    "hide": "on_success",
     "allow_concurrent_runs": false,
     "shell": {
       "program": "cmd.exe",
     },
   },
+
+  //---------- C4D: Open Script from C4D
   {
     "label": "C4D: Open Script from C4D",
     "command": "c4dbridge",
     "args": ["open-from-c4d", "$ZED_FILE"],
     "tags": ["c4d"],
-    "reveal": "always",
+    "reveal": "never",
+    "hide": "on_success",
     "allow_concurrent_runs": false,
     "shell": {
       "program": "cmd.exe",
     },
   },
+
+  //---------- C4D: Run REPL
+  {
+    "label": "C4D: Run REPL",
+    "command": "c4dbridge",
+    "args": ["repl"],
+    "tags": ["c4d"],
+    "reveal": "always",
+    // "hide": "on_success",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+
+  //---------- C4D: Start Bridge
   {
     "label": "C4D: Start Bridge",
     "command": "c4dbridge",
@@ -65,13 +99,125 @@
       "program": "cmd.exe",
     },
   },
+
+  //---------- C4D: Stop Bridge
   {
-    "label": "Compile, Run, and Extra Commands",
-    "command": "g++ $ZED_FILE -o $ZED_STEM && ./$ZED_STEM && echo && echo 'Program finished' && echo",
-    "use_new_terminal": false,
+    "label": "C4D: Stop Bridge",
+    "command": "c4dbridge",
+    "args": ["stop"],
+    "tags": ["c4d"],
+    "reveal": "never",
+    "hide": "on_success",
     "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+
+  //---------- PlantUML: Generate PDF
+  {
+    "label": "PlantUML: Generate PDF",
+    "command": "plantuml",
+    "args": ["-tpdf", "-progress", "-SlimitSize=10000", "$ZED_FILE"],
+    "tags": ["plantuml"],
+    "reveal": "never",
+    "hide": "on_success",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+
+  //---------- Markdown: Preview in Browser
+  {
+    "label": "Markdown: Preview in Browser",
+    "command": "\"%USERPROFILE%\\.config\\zed\\custom\\markdown\\build-preview.cmd\" \"$ZED_FILE\"",
+    "tags": ["markdown"],
     "reveal": "always",
-    "hide": "never",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+
+  //---------- Markdown: Live Preview
+  {
+    "label": "Markdown: Live Preview",
+    "command": "powershell -ExecutionPolicy Bypass -File \"%USERPROFILE%\\.config\\zed\\custom\\markdown\\watch-preview.ps1\" \"$ZED_FILE\"",
+    "tags": ["markdown"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+
+  //---------- C/C++
+  {
+    "label": "C/C++: Build && Run",
+    "command": "\"%USERPROFILE%\\.config\\zed\\custom\\c-cpp\\build-and-run.cmd\" \"$ZED_FILE\"",
+    "tags": ["c", "cpp"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C/C++: Build Only",
+    "command": "\"%USERPROFILE%\\.config\\zed\\custom\\c-cpp\\build-and-run.cmd\" \"$ZED_FILE\"",
+    "args": ["--build-only"],
+    "tags": ["c", "cpp"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C/C++ (Linux): Build && Run",
+    "command": "\"$HOME/.config/zed/custom/c-cpp/build-and-run.sh\" \"$ZED_FILE\"",
+    "tags": ["c", "cpp", "linux"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
     "shell": "system",
+  },
+  {
+    "label": "C/C++ (Linux): Build Only",
+    "command": "\"$HOME/.config/zed/custom/c-cpp/build-and-run.sh\" \"$ZED_FILE\" --build-only",
+    "tags": ["c", "cpp", "linux"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": "system",
+  },
+  {
+    "label": "C/C++: Debug",
+    "command": "\"%USERPROFILE%\\.config\\zed\\custom\\c-cpp\\debug.cmd\" \"$ZED_FILE\"",
+    "tags": ["c", "cpp", "debug"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
+  },
+  {
+    "label": "C/C++ (Linux): Debug",
+    "command": "\"$HOME/.config/zed/custom/c-cpp/debug.sh\" \"$ZED_FILE\"",
+    "tags": ["c", "cpp", "debug", "linux"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": "system",
+  },
+
+  //---------- Hugo: Save Clipboard Image
+  {
+    "label": "Hugo: Save Clipboard Image",
+    "command": "powershell -ExecutionPolicy Bypass -File \"%USERPROFILE%\\.config\\zed\\custom\\save-img-hugo\\save-img-hugo.ps1\"",
+    "tags": ["markdown", "hugo"],
+    "reveal": "always",
+    "allow_concurrent_runs": false,
+    "shell": {
+      "program": "cmd.exe",
+    },
   },
 ]

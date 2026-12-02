@@ -15,14 +15,14 @@
     "description": "Python __main__ entrypoint"
   },
   "func definition": {
-    "prefix": "df",
+    "prefix": "def",
     "body": "def ${1:func}(${2:args}):\n    $0",
     "description": "Function definition"
   },
 
   "func module": {
-    "prefix": "dfm",
-    "body": "def ${1:func}(sef, ${2:args}):\n    $0",
+    "prefix": "defm",
+    "body": "def ${1:func}(self, ${2:args}):\n    $0",
     "description": "Function definition"
   },
   "class definition": {
